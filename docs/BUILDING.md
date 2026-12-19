@@ -43,8 +43,9 @@ repository's build comes from).
 - every `Admitted`, `admit`, `Abort`, `Axiom`, `Parameter`, `Hypothesis` and
   `Conjecture` of the Rocq tree is listed in `jasmin/ADMITS`, every axiom of
   Jasmin's EasyCrypt library in `jasmin/ECLIB_AXIOMS`, and `Print Assumptions`
-  of the compiler theorem and the two architecture records (ARMv8-A and
-  x86-64) matches `jasmin/ASSUMPTIONS`;
+  of the compiler theorem, the two architecture records (ARMv8-A and x86-64)
+  and the three theorems about export functions (cleared registers, zeroed
+  stack, matching calls and returns) matches `jasmin/ASSUMPTIONS`;
 - the extracted OCaml is regenerated from the proofs and unchanged by the
   build;
 - the compiler's test suites pass, and, unless `--no-easycrypt` is given,

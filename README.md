@@ -29,7 +29,7 @@ in [releasing](docs/RELEASING.md).
   ```yaml
   - uses: nirapod-labs/toolchain/.github/actions/setup@<commit of the release tag>
     with:
-      release: 2026.11.0
+      release: 2026.12.0
       parts: compiler switch      # or: compiler, for jobs that run no EasyCrypt
   ```
 
@@ -37,12 +37,12 @@ in [releasing](docs/RELEASING.md).
 
   ```sh
   scripts/toolchain.sh deps run
-  scripts/toolchain.sh install 2026.11.0
+  scripts/toolchain.sh install 2026.12.0
   eval "$(scripts/toolchain.sh bin-path)"
   ```
 
 `jasminc`, `jasmin-ct`, `jasmin2ec` and `jasmin-checksafety` are then on
-`PATH`. EasyCrypt runs in the switch's own environment, where Jasmin's
+`PATH`. Only `jasmin-checksafety` needs the switch to run. EasyCrypt runs in the switch's own environment, where Jasmin's
 EasyCrypt library is configured as `Jasmin`:
 
 ```sh

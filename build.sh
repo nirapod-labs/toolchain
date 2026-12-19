@@ -510,13 +510,17 @@ cil_hashes() {
   (cd "$TREE/compiler/src/CIL" && sha256_of ./*.ml ./*.mli) | LC_ALL=C sort -k2
 }
 
-# Print Assumptions of the end-to-end compiler theorem and of the two
-# architecture records this project compiles for. Each query must have its
-# own report, and the names it prints must be exactly those listed for it
-# in jasmin/ASSUMPTIONS.
+# Print Assumptions of the end-to-end compiler theorem, of the two
+# architecture records this project compiles for, and of the theorems about
+# the run of an export function: cleared registers and zeroed stack at its
+# return, matching calls and returns. Each query must have its own report, and
+# the names it prints must be exactly those listed for it in
+# jasmin/ASSUMPTIONS.
 jasmin_assumptions() {
   local dir rflags q n got want
   local queries="it_compile_prog_to_asmP armv8a_h_params x86_h_params"
+  queries+=" it_compile_prog_to_asm_ideal_regsP it_compile_prog_to_asm_zero_windowP"
+  queries+=" it_compile_prog_to_asm_ra"
   local modules="it_compiler_proof armv8a_params_proof x86_params_proof"
   dir=$(mktemp -d "$WORK/tmp/assumptions.XXXXXX")
   {

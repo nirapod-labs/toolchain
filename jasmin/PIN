@@ -17,17 +17,16 @@
 # in provenance.txt. Other git inputs are pinned by full commit id in the
 # same way.
 #
-# The environment is the one of release 2026.11.0, that of upstream CI at
-# 6c4994d: default.nix, scripts/mathcomp-word.nix, and nixpkgs 652efddd59a2
-# (scripts/nixpkgs.nix), which builds Rocq 9.0 with OCaml 4.14. Upstream CI
-# at JASMIN_BASE moved to nixpkgs 54cdc5669189 and elpi 4.0.1; this release
-# keeps the earlier environment, so that only the compiler changes.
+# The environment is that of upstream CI at JASMIN_BASE: the Rocq 9.0 set of
+# default.nix, scripts/mathcomp-word.nix, and nixpkgs 9773dd52347e
+# (scripts/nixpkgs.nix). OCaml stays at 4.14, the version of the nixpkgs of
+# release 2026.11.0.
 
-# Upstream main of 2026-11-07 with 18 topics merged (57 commits).
+# Upstream main of 2026-12-16 with 21 topics merged (72 commits).
 JASMIN_URL=https://github.com/nirapod-labs/jasmin.git
-JASMIN_TAG=nirapod-2026.11.1
-JASMIN_COMMIT=87a265eccd7ebd7b73f954bffa482715c6c771de
-JASMIN_BASE=af6e17f9ad34463f6dd20fdb6dfa1a0852e768a7
+JASMIN_TAG=nirapod-2026.12.0
+JASMIN_COMMIT=f8b7f7cc7799bc7c2a61a392db4ac4fe04774386
+JASMIN_BASE=f7560ed59e7dd87ba4832e37db5bcb0990997d03
 
 OCAML_VERSION=4.14.4
 
@@ -43,18 +42,18 @@ ROCQ_OPAM_COMMIT=564ab90f5874c0c91cee746c4706bc2ba686a5a9
 COQWORD_URL=https://github.com/jasmin-lang/coqword.git
 COQWORD_COMMIT=86ed49aeca65a8d32e81bb386778f49b45ee505b
 
-# Rocq stack of default.nix: coqPackages_9_0 with coq-elpi 2.5.2 (elpi
-# 2.0.7), hierarchy-builder 1.9.1 and mathcomp 2.4.0. OCaml libraries at the
-# versions of the same nixpkgs, except yojson: elpi 2.0.7 requires
-# atdgen < 2.16, hence yojson < 3, and the solver takes the newest yojson 2.
+# Rocq stack of default.nix: coqPackages_9_0 with rocq-elpi 3.3.0 (elpi
+# 3.6.1), hierarchy-builder 1.10.3 and mathcomp 2.4.0. OCaml libraries at the
+# versions of the same nixpkgs, except cmdliner: nixpkgs has 2.1.2, and the
+# newest in the pinned opam repository is 2.1.1.
 JASMIN_OPAM_PACKAGES="
   rocq-core.9.0.1 coq-core.9.0.1 rocq-stdlib.9.0.0 coq-stdlib.9.0.0
-  elpi.2.0.7 coq-elpi.2.5.2 coq-hierarchy-builder.1.9.1
+  elpi.3.6.1 coq-elpi.3.3.0 coq-hierarchy-builder.1.10.3
   coq-mathcomp-ssreflect.2.4.0 coq-mathcomp-algebra.2.4.0
   coq-paco.4.2.3 coq-itree.5.2.1
   menhir.20260203 menhirLib.20260203 apron.v0.9.15 zarith.1.14
   batteries.3.11.0 cmdliner.2.1.1 angstrom.0.16.1
-  yojson camlidl conf-ppl ocamlfind dune
+  yojson.3.0.0 camlidl conf-ppl ocamlfind dune
 "
 
 # opam itself: the build refuses another version, whose solver or repository
