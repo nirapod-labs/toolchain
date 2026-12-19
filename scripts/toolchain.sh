@@ -27,8 +27,8 @@
 #                          in $WORK/bin as nirapod-toolchain; PARTS is
 #                          "compiler switch" (default) or "compiler"
 #   verify                 the binaries are those of the build record and
-#                          run; with the switch present, jasmin-checksafety
-#                          too (it loads the switch's abstract domains)
+#                          run; jasmin-checksafety only with the switch
+#                          installed (it loads the switch's abstract domains)
 #   bin-path               put $WORK/bin on PATH (GitHub Actions) or print
 #                          the export line
 #   exec CMD...            run CMD in the switch, in the isolated
@@ -214,21 +214,24 @@ cmd_install() {
 }
 
 cmd_verify() {
-  local b want got ran=()
+  local b want got ran=() out=""
   [ -f "$WORK/logs/binaries.sha256" ] || die "$WORK/logs/binaries.sha256: missing"
   for b in "${TOOLS[@]}"; do
     want=$(awk -v b="$b" '$2 == b { print $1 }' "$WORK/logs/binaries.sha256")
     [ -n "$want" ] || die "$b: not in the build record"
     got=$(sha256_of "$WORK/jasmin/compiler/$b" | cut -d' ' -f1)
     [ "$got" = "$want" ] || die "$b: SHA-256 $got, the build record says $want"
-    if [ "$b" = jasmin-checksafety ] && [ ! -d "$OPAMROOT/$SWITCH" ]; then
+    # The compiler bundle holds the Jasmin EasyCrypt library, which is under
+    # $OPAMROOT/$SWITCH; only the switch bundle holds opam's own .opam-switch.
+    if [ "$b" = jasmin-checksafety ] && [ ! -d "$OPAMROOT/$SWITCH/.opam-switch" ]; then
+      out="; $b not run, it needs the switch"
       continue
     fi
     if [ "$b" = jasminc ]; then "$WORK/bin/$b" -version > /dev/null
     else "$WORK/bin/$b" --version > /dev/null; fi || die "$b does not run on this host"
     ran+=("$b")
   done
-  echo "verify: ${TOOLS[*]} are those of the build record; ${ran[*]} run"
+  echo "verify: ${TOOLS[*]} are those of the build record; ${ran[*]} run$out"
 }
 
 cmd_bin_path() {
