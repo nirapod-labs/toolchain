@@ -10,14 +10,14 @@
 #
 #   - uses: nirapod-labs/toolchain/.github/actions/setup@<commit of the release tag>
 #     with:
-#       release: 2026.11.0
+#       release: 2026.12.0
 #       parts: compiler switch      # or: compiler
 
 name: nirapod toolchain
 description: Install a release of the Nirapod toolchain
 inputs:
   release:
-    description: "Release tag, e.g. 2026.11.0"
+    description: "Release tag, e.g. 2026.12.0"
     required: true
   parts:
     description: "compiler switch (default) or compiler"

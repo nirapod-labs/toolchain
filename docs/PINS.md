@@ -34,7 +34,7 @@ next integration no longer carries it.
 - `JASMIN_TAG`, the fork's tag on that commit, `nirapod-<release>`;
 - `JASMIN_BASE`, the commit of upstream `main` the topics are merged on.
 
-The build environment follows the upstream CI at `JASMIN_BASE`: the Rocq
+The build environment follows the upstream CI at `JASMIN_BASE`: the Rocq 9.0
 stack of its `default.nix` and the mathcomp-word revision of
 `scripts/mathcomp-word.nix`. The comments in `jasmin/PIN` give the version
 of each package and the reason for each departure.
