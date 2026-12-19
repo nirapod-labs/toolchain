@@ -107,7 +107,7 @@ rocq-mathcomp-fingroup 2.4.0
 rocq-mathcomp-ssreflect 2.4.0
 rocq-runtime 9.0.1
 rocq-stdlib 9.0.0
-seq base
+seq base easycrypt
 sexplib0 v0.16.0
 stdio v0.16.0
 stdlib-shims 0.3.0
